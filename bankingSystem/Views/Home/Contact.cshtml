@@ -1,0 +1,80 @@
+﻿@model bankingSystem.Models.ContactForm
+
+@{
+    ViewData["Title"] = "Contact";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<section class="contact-section py-5" style="background: linear-gradient(135deg, #6f42c1, #6610f2); color: #fff;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Get in Touch with Us</h2>
+            <p class="lead">Have questions? We're here to help. Fill out the form below or reach us directly.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-4">
+                        @if (TempData["Success"] != null)
+                        {
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        }
+
+                        <form asp-action="Contact" method="post">
+                            <div class="mb-3">
+                                <label asp-for="Name" class="form-label"><i class="bi bi-person-fill me-2"></i>Name</label>
+                                <input asp-for="Name" class="form-control" placeholder="Your Name"/>
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label"><i class="bi bi-envelope-fill me-2"></i>Email</label>
+                                <input asp-for="Email" class="form-control" placeholder="name@example.com"/>
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="Message" class="form-label"><i class="bi bi-chat-dots-fill me-2"></i>Message</label>
+                                <textarea asp-for="Message" class="form-control" rows="5" placeholder="Your message..."></textarea>
+                                <span asp-validation-for="Message" class="text-danger"></span>
+                            </div>
+                            <button type="submit" class="btn btn-gradient w-100 fw-bold">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="mt-5 text-center text-dark">
+                    <h5>Our Address</h5>
+                    <p><i class="bi bi-geo-alt-fill me-2"></i>123 Banking Street, Finance City, Country</p>
+                    <p><i class="bi bi-telephone-fill me-2"></i>+91 9876543210</p>
+                    <p><i class="bi bi-envelope-fill me-2"></i>support@bankingsystem.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    .btn-gradient {
+        background: linear-gradient(90deg, #6f42c1, #6610f2);
+        color: #fff;
+        font-size: 1.1rem;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-gradient:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        color: #fff;
+    }
+    .contact-section .card {
+        border-radius: 15px;
+    }
+</style>
+
+

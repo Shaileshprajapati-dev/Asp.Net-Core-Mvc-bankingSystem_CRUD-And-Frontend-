@@ -1,0 +1,103 @@
+﻿@model IEnumerable<bankingSystem.Models.Branch>
+
+@{
+    ViewData["Title"] = "Branches";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="mb-4 text-primary">Branches</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-success mb-3">
+        <i class="bi bi-plus-circle"></i> Add Branch
+    </a>
+</p>
+
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Branch Code</th>
+                <th>Branch Name</th>
+                <th>Address</th>
+                <th>City</th>
+                <th>State</th>
+                <th>Postal Code</th>
+                <th>Phone</th>
+                <th>IFSC Code</th>
+                <th>Created At</th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.BranchCode</td>
+                    <td>@item.BranchName</td>
+                    <td>@(string.IsNullOrEmpty(item.Address) ? "-" : item.Address)</td>
+                    <td>@(string.IsNullOrEmpty(item.City) ? "-" : item.City)</td>
+                    <td>@(string.IsNullOrEmpty(item.State) ? "-" : item.State)</td>
+                    <td>@(string.IsNullOrEmpty(item.PostalCode) ? "-" : item.PostalCode)</td>
+                    <td>@(string.IsNullOrEmpty(item.Phone) ? "-" : item.Phone)</td>
+                    <td>@(string.IsNullOrEmpty(item.IfscCode) ? "-" : item.IfscCode)</td>
+                    <td>@item.CreatedAt?.ToString("dd MMM yyyy")</td>
+                    <td class="text-center">
+                        <a asp-action="Edit" asp-route-id="@item.BranchId" class="btn btn-sm btn-primary me-1">
+                            <i class="bi bi-pencil-square"></i> Edit
+                        </a>
+                        <a asp-action="Details" asp-route-id="@item.BranchId" class="btn btn-sm btn-info me-1">
+                            <i class="bi bi-eye"></i> Details
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.BranchId" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Optional CSS -->
+<style>
+    h1 {
+        font-weight: 600;
+    }
+
+    .table-responsive {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #dee2e6;
+    }
+
+    .table th, .table td {
+        vertical-align: middle;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f8ff;
+    }
+
+    .btn i {
+        margin-right: 5px;
+    }
+</style>
+

@@ -1,0 +1,112 @@
+﻿@model IEnumerable<bankingSystem.Models.Account>
+@{
+    ViewData["Title"] = "Accounts";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="account-container">
+    <h2 class="page-title">Accounts</h2>
+    <a class="btn btn-create mb-3" asp-action="Create">+ Create New Account</a>
+
+    <table class="table account-table table-hover">
+        <thead>
+            <tr>
+                <th>Account Number</th>
+                <th>Customer</th>
+                <th>Account Type</th>
+                <th>Branch</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.AccountNumber</td>
+                    <td>@item.Customer.FirstName @item.Customer.LastName</td>
+                    <td>@item.AccountType.TypeName</td>
+                    <td>@item.Branch?.BranchName</td>
+                    <td>@item.Balance?.ToString("C")</td>
+                    <td>
+                        <span class="badge @(item.Status == "Active" ? "bg-success" : "bg-secondary")">
+                            @item.Status
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <a class="btn btn-sm btn-outline-info me-1" asp-action="Details" asp-route-id="@item.AccountId">Details</a>
+                        <a class="btn btn-sm btn-outline-warning me-1" asp-action="Edit" asp-route-id="@item.AccountId">Edit</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.AccountId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    /* Container */
+    .account-container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.08);
+    }
+
+    /* Title */
+    .page-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 20px;
+        border-left: 5px solid #0d6efd;
+        padding-left: 10px;
+    }
+
+    /* Create button */
+    .btn-create {
+        background: #0d6efd;
+        color: #fff;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: 0.3s ease-in-out;
+    }
+
+        .btn-create:hover {
+            background: #084298;
+            color: #fff;
+        }
+
+    /* Table */
+    .account-table {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+        .account-table thead {
+            background: #f8f9fa;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .account-table tbody tr:hover {
+            background-color: #f1f5ff;
+            transition: 0.2s ease-in-out;
+        }
+
+    /* Buttons */
+    .btn-sm {
+        border-radius: 6px;
+        font-size: 0.85rem;
+        padding: 4px 10px;
+    }
+
+    /* Status Badge */
+    .badge {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+        border-radius: 20px;
+    }
+</style>

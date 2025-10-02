@@ -1,0 +1,79 @@
+﻿@model bankingSystem.Models.CardTransaction
+
+@{
+    ViewData["Title"] = "Card Transaction Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="details-container">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-primary text-white text-center">
+            <h3><i class="bi bi-credit-card-2-front-fill"></i> Card Transaction Details</h3>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4">Transaction Ref</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.TransactionRef)</dd>
+
+                <dt class="col-sm-4">Amount</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Amount)</dd>
+
+                <dt class="col-sm-4">Merchant Name</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.MerchantName)</dd>
+
+                <dt class="col-sm-4">Merchant Category</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.MerchantCategory)</dd>
+
+                <dt class="col-sm-4">Transaction Date</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.TransactionDate)</dd>
+
+                <dt class="col-sm-4">Status</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Status)</dd>
+
+                <dt class="col-sm-4">Card</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Card.CardId)</dd>
+            </dl>
+
+            <div class="text-center mt-4">
+                <a asp-action="Edit" asp-route-id="@Model?.CardTransactionId" class="btn btn-warning px-4">
+                    <i class="bi bi-pencil-square"></i> Edit
+                </a>
+                <a asp-action="Index" class="btn btn-secondary px-4 ms-2">
+                    <i class="bi bi-arrow-left-circle"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .details-container {
+
+        margin: 40px auto;
+    }
+
+    .card-header {
+        font-size: 1.4rem;
+        font-weight: 600;
+    }
+
+    dl.row dt {
+        font-weight: bold;
+        color: #333;
+    }
+
+    dl.row dd {
+        margin-bottom: 12px;
+        color: #555;
+    }
+
+    .btn-warning {
+        border-radius: 30px;
+        font-weight: 500;
+    }
+
+    .btn-secondary {
+        border-radius: 30px;
+        font-weight: 500;
+    }
+</style>

@@ -1,0 +1,110 @@
+﻿@model bankingSystem.Models.Account
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div class="account-form-container">
+    <div class="card shadow-sm p-4">
+        <h2 class="form-title">Create Account</h2>
+        <hr />
+
+        <form asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="AccountNumber" class="form-label"></label>
+                <input asp-for="AccountNumber" class="form-control" placeholder="Enter account number" />
+                <span asp-validation-for="AccountNumber" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CustomerId" class="form-label">Customer</label>
+                <select asp-for="CustomerId" class="form-select" asp-items="ViewBag.CustomerId">
+                    <option value="">-- Select Customer --</option>
+                </select>
+                <span asp-validation-for="CustomerId" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AccountTypeId" class="form-label">Account Type</label>
+                <select asp-for="AccountTypeId" class="form-select" asp-items="ViewBag.AccountTypeId">
+                    <option value="">-- Select Account Type --</option>
+                </select>
+                <span asp-validation-for="AccountTypeId" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BranchId" class="form-label">Branch</label>
+                <select asp-for="BranchId" class="form-select" asp-items="ViewBag.BranchId">
+                    <option value="">-- Select Branch --</option>
+                </select>
+                <span asp-validation-for="BranchId" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Balance" class="form-label"></label>
+                <input asp-for="Balance" class="form-control" placeholder="Enter initial balance" />
+                <span asp-validation-for="Balance" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <input asp-for="Status" class="form-control" placeholder="e.g. Active / Inactive" />
+                <span asp-validation-for="Status" class="text-danger small"></span>
+            </div>
+
+            <div class="form-actions d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Create</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+   
+
+    .form-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #0d6efd;
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #444;
+    }
+
+    .form-control, .form-select {
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 0.95rem;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
+        }
+
+    .form-actions {
+        margin-top: 20px;
+    }
+
+    .btn-primary {
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    .btn-outline-secondary {
+        padding: 8px 18px;
+        border-radius: 8px;
+    }
+
+    .card {
+        border-radius: 12px;
+    }
+</style>

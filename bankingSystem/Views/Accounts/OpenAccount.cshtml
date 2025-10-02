@@ -1,0 +1,44 @@
+﻿@model bankingSystem.Models.Account
+
+<h2>Open New Account</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<form asp-action="OpenAccount" method="post">
+    <div class="mb-3">
+        <label asp-for="CustomerId" class="form-label"></label>
+        <select asp-for="CustomerId" class="form-select" asp-items="ViewBag.CustomerId"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AccountTypeId" class="form-label"></label>
+        <select asp-for="AccountTypeId" class="form-select" asp-items="ViewBag.AccountTypeId"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="BranchId" class="form-label"></label>
+        <select asp-for="BranchId" class="form-select" asp-items="ViewBag.BranchId"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AccountNumber" class="form-label"></label>
+        <input asp-for="AccountNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Balance" class="form-label"></label>
+        <input asp-for="Balance" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Currency" class="form-label"></label>
+        <input asp-for="Currency" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Open Account</button>
+</form>

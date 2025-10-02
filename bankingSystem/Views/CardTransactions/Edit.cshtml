@@ -1,0 +1,71 @@
+﻿@model bankingSystem.Models.CardTransaction
+
+@{
+    ViewData["Title"] = "Edit Transaction";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Edit Transaction</h4>
+    </div>
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="CardTransactionId" />
+
+            <div class="mb-3">
+                <label asp-for="CardId" class="form-label"></label>
+                <select asp-for="CardId" class="form-select" asp-items="ViewBag.CardId"></select>
+                <span asp-validation-for="CardId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TransactionRef" class="form-label"></label>
+                <input asp-for="TransactionRef" class="form-control" />
+                <span asp-validation-for="TransactionRef" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Amount" class="form-label"></label>
+                <input asp-for="Amount" class="form-control" />
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MerchantName" class="form-label"></label>
+                <input asp-for="MerchantName" class="form-control" />
+                <span asp-validation-for="MerchantName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MerchantCategory" class="form-label"></label>
+                <input asp-for="MerchantCategory" class="form-control" />
+                <span asp-validation-for="MerchantCategory" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TransactionDate" class="form-label"></label>
+                <input asp-for="TransactionDate" type="date" class="form-control" />
+                <span asp-validation-for="TransactionDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <input asp-for="Status" class="form-control" />
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                <button type="submit" class="btn btn-success">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

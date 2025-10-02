@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+	Layout = "~/Views/Shared/_DashLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <h3 class="mb-4 bg-success text-white p-4">Good Morning Bank Manager {Shailesh Prajapati}</h3>
+
+    <!-- Account Balances -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card-balance">
+                <h6>Current Account</h6>
+                <h3>5,400 <small class="text-muted">GHC</small></h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-balance">
+                <h6>Saving Account</h6>
+                <h3>10,200 <small class="text-muted">GHC</small></h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-balance">
+                <h6>Add New Account</h6>
+                <h3><i class="bi bi-plus-circle"></i></h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transactions -->
+    <h5 class="mb-3">Transactions</h5>
+    <div class="mb-3">
+        <label class="form-label">Filter By</label>
+        <select class="form-select w-auto d-inline-block">
+            <option>Type</option>
+            <option>Debit</option>
+            <option>Credit</option>
+            <option>Transfer</option>
+        </select>
+    </div>
+
+    <table class="table table-bordered table-hover bg-white shadow-sm">
+        <thead class="table-primary">
+            <tr>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Details</th>
+                <th>Amount</th>
+                <th>Balance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span class="transaction-type debit">Debit</span></td>
+                <td>11/20/20</td>
+                <td>Sub Box Restaurant</td>
+                <td>70 GHC</td>
+                <td>5,400 GHC</td>
+            </tr>
+            <tr>
+                <td><span class="transaction-type credit">Credit</span></td>
+                <td>10/15/20</td>
+                <td>Salary</td>
+                <td>4,500 GHC</td>
+                <td>5,330 GHC</td>
+            </tr>
+            <tr>
+                <td><span class="transaction-type transfer">Transfer</span></td>
+                <td>10/10/20</td>
+                <td>Transfer from Savings</td>
+                <td>1,000 GHC</td>
+                <td>6,300 GHC</td>
+            </tr>
+            <tr>
+                <td><span class="transaction-type debit">Debit</span></td>
+                <td>9/27/20</td>
+                <td>Palace Supermarket</td>
+                <td>250 GHC</td>
+                <td>6,050 GHC</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav>
+        <ul class="pagination">
+            <li class="page-item"><a class="page-link" href="#">Prev</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Next</a></li>
+        </ul>
+    </nav>
+</div>

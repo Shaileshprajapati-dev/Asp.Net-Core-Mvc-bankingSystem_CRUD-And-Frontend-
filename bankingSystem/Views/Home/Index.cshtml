@@ -1,0 +1,191 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero Section -->
+<section class="bg-primary text-white text-center py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold">Welcome to SK Bank {Shailesh}</h1>
+        <p class="lead mb-4">Manage accounts, loans, transactions, and master data easily and securely.</p>
+        <a href="/Accounts/Register" class="btn btn-light btn-lg me-2">
+            Get Started
+        </a>
+        <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-light btn-lg">
+            Contact Us
+        </a>
+    </div>
+</section>
+
+<!-- Accounts Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="fw-bold text-center mb-4">Accounts</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-bank2 display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold">All Accounts</h5>
+                    <p>View and manage all customer accounts seamlessly.</p>
+                    <a asp-controller="Accounts" asp-action="Index" class="btn btn-primary btn-sm">View Accounts</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-list-ul display-4 text-success mb-3"></i>
+                    <h5 class="fw-bold">Account Types</h5>
+                    <p>Explore different account types and their benefits.</p>
+                    <a asp-controller="AccountTypes" asp-action="Index" class="btn btn-success btn-sm">View Types</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-cash-stack display-4 text-warning mb-3"></i>
+                    <h5 class="fw-bold">Fixed Deposits</h5>
+                    <p>Manage fixed deposits for your customers easily.</p>
+                    <a asp-controller="FixedDeposits" asp-action="Index" class="btn btn-warning btn-sm">View Deposits</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Transactions Section -->
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="fw-bold text-center mb-4">Transactions</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-arrow-left-right display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold">All Transactions</h5>
+                    <p>View all customer transactions in one place.</p>
+                    <a asp-controller="Transactions" asp-action="Index" class="btn btn-primary btn-sm">View Transactions</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-credit-card-2-front display-4 text-success mb-3"></i>
+                    <h5 class="fw-bold">Card Transactions</h5>
+                    <p>Manage all card-related transactions easily.</p>
+                    <a asp-controller="CardTransactions" asp-action="Index" class="btn btn-success btn-sm">View Card Txns</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-cash-coin display-4 text-warning mb-3"></i>
+                    <h5 class="fw-bold">Loan Payments</h5>
+                    <p>Track and manage loan payments efficiently.</p>
+                    <a asp-controller="LoanPayments" asp-action="Index" class="btn btn-warning btn-sm">View Payments</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Master Data 1 Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="fw-bold text-center mb-4">Master Data 1</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-people-fill display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold">Beneficiaries</h5>
+                    <a asp-controller="Beneficiaries" asp-action="Index" class="btn btn-primary btn-sm mt-2">View</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-building display-4 text-success mb-3"></i>
+                    <h5 class="fw-bold">Branches</h5>
+                    <a asp-controller="Branches" asp-action="Index" class="btn btn-success btn-sm mt-2">View</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-credit-card-fill display-4 text-warning mb-3"></i>
+                    <h5 class="fw-bold">Cards</h5>
+                    <a asp-controller="Cards" asp-action="Index" class="btn btn-warning btn-sm mt-2">View</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-person-fill display-4 text-info mb-3"></i>
+                    <h5 class="fw-bold">Customers</h5>
+                    <a asp-controller="Customers" asp-action="Index" class="btn btn-info btn-sm mt-2">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Master Data 2 Section -->
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="fw-bold text-center mb-4">Master Data 2</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-person-badge-fill display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold">Employees</h5>
+                    <a asp-controller="Employees" asp-action="Index" class="btn btn-primary btn-sm mt-2">View</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-currency-exchange display-4 text-success mb-3"></i>
+                    <h5 class="fw-bold">Exchange Rates</h5>
+                    <a asp-controller="ExchangeRates" asp-action="Index" class="btn btn-success btn-sm mt-2">View</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-file-earmark-text display-4 text-warning mb-3"></i>
+                    <h5 class="fw-bold">KYC Documents</h5>
+                    <a asp-controller="KycDocuments" asp-action="Index" class="btn btn-warning btn-sm mt-2">View</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-cash-stack display-4 text-info mb-3"></i>
+                    <h5 class="fw-bold">Loans</h5>
+                    <a asp-controller="Loans" asp-action="Index" class="btn btn-info btn-sm mt-2">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reports Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="fw-bold text-center mb-4">Reports</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-journal-text display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold">Audit Logs</h5>
+                    <a asp-controller="AuditLogs" asp-action="Index" class="btn btn-primary btn-sm mt-2">View Logs</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm p-3 h-100">
+                    <i class="bi bi-people display-4 text-success mb-3"></i>
+                    <h5 class="fw-bold">Users</h5>
+                    <a asp-controller="Users" asp-action="Index" class="btn btn-success btn-sm mt-2">View Users</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call To Action Section -->
+<section class="bg-primary text-white py-5 text-center">
+    <div class="container">
+        <h2 class="fw-bold mb-3">Ready to get started?</h2>
+        <p class="mb-4">Open your account and manage banking easily with BankingSystem.</p>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg me-2">Sign Up</a>
+        <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-light btn-lg">Contact Us</a>
+    </div>
+</section>

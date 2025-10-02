@@ -1,0 +1,126 @@
+﻿@model bankingSystem.Models.FixedDeposit
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="form-card shadow-lg p-4 rounded-4">
+        <h2 class="text-center mb-4 form-title">✏️ Edit Fixed Deposit</h2>
+        <hr />
+
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Fdid" />
+
+            <div class="form-group mb-3">
+                <label asp-for="AccountId" class="fw-bold"></label>
+                <select asp-for="AccountId" class="form-select" asp-items="ViewBag.AccountId"></select>
+                <span asp-validation-for="AccountId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FdaccountNumber" class="fw-bold"></label>
+                <input asp-for="FdaccountNumber" class="form-control custom-input" />
+                <span asp-validation-for="FdaccountNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Amount" class="fw-bold"></label>
+                <input asp-for="Amount" class="form-control custom-input" />
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="InterestRate" class="fw-bold"></label>
+                <input asp-for="InterestRate" class="form-control custom-input" />
+                <span asp-validation-for="InterestRate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="StartDate" class="fw-bold"></label>
+                <input asp-for="StartDate" type="date" class="form-control custom-input" />
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="MaturityDate" class="fw-bold"></label>
+                <input asp-for="MaturityDate" type="date" class="form-control custom-input" />
+                <span asp-validation-for="MaturityDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Status" class="fw-bold"></label>
+                <input asp-for="Status" class="form-control custom-input" />
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CreatedAt" class="fw-bold"></label>
+                <input asp-for="CreatedAt" type="datetime-local" class="form-control custom-input" />
+                <span asp-validation-for="CreatedAt" class="text-danger"></span>
+            </div>
+
+            <div class="text-center mt-4">
+                <input type="submit" value="💾 Save" class="btn btn-primary px-4 me-2" />
+                <a asp-action="Index" class="btn btn-outline-secondary px-4">⬅️ Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* Form Card Styling */
+    .form-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 16px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .form-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+    /* Form Title */
+    .form-title {
+        font-weight: 700;
+        color: #2c3e50;
+        border-bottom: 3px solid #3498db;
+        display: inline-block;
+        padding-bottom: 6px;
+    }
+
+    /* Input Fields */
+    .custom-input {
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        padding: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .custom-input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+            outline: none;
+        }
+
+    /* Buttons */
+    .btn {
+        border-radius: 30px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #2980b9;
+        transform: scale(1.05);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: #f1f1f1;
+        color: #333;
+    }
+</style>

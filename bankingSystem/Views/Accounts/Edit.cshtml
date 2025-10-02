@@ -1,0 +1,131 @@
+﻿@model bankingSystem.Models.Account
+
+@{
+    ViewData["Title"] = "Edit Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="account-form-container">
+    <div class="card shadow-sm p-4">
+        <h2 class="form-title">Edit Account</h2>
+        <hr />
+
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="AccountId" />
+
+            <div class="mb-3">
+                <label asp-for="AccountNumber" class="form-label"></label>
+                <input asp-for="AccountNumber" class="form-control" />
+                <span asp-validation-for="AccountNumber" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CustomerId" class="form-label">Customer</label>
+                <select asp-for="CustomerId" class="form-select" asp-items="ViewBag.CustomerId"></select>
+                <span asp-validation-for="CustomerId" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AccountTypeId" class="form-label">Account Type</label>
+                <select asp-for="AccountTypeId" class="form-select" asp-items="ViewBag.AccountTypeId"></select>
+                <span asp-validation-for="AccountTypeId" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BranchId" class="form-label">Branch</label>
+                <select asp-for="BranchId" class="form-select" asp-items="ViewBag.BranchId"></select>
+                <span asp-validation-for="BranchId" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Balance" class="form-label"></label>
+                <input asp-for="Balance" class="form-control" />
+                <span asp-validation-for="Balance" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Currency" class="form-label"></label>
+                <input asp-for="Currency" class="form-control" />
+                <span asp-validation-for="Currency" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="OpenDate" class="form-label"></label>
+                <input asp-for="OpenDate" class="form-control" type="date" />
+                <span asp-validation-for="OpenDate" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CloseDate" class="form-label"></label>
+                <input asp-for="CloseDate" class="form-control" type="date" />
+                <span asp-validation-for="CloseDate" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <input asp-for="Status" class="form-control" />
+                <span asp-validation-for="Status" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CreatedAt" class="form-label"></label>
+                <input asp-for="CreatedAt" class="form-control" type="datetime-local" />
+                <span asp-validation-for="CreatedAt" class="text-danger small"></span>
+            </div>
+
+            <div class="form-actions d-flex gap-2">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+ 
+
+    .form-title {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #0d6efd;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #444;
+    }
+
+    .form-control, .form-select {
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 0.95rem;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
+        }
+
+    .form-actions {
+        margin-top: 20px;
+    }
+
+    .btn-primary {
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    .btn-outline-secondary {
+        padding: 8px 18px;
+        border-radius: 8px;
+    }
+
+    .card
